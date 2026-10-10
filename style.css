@@ -1,0 +1,190 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Body */
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #536ddd, #000000, #380c64);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px; /* Prevents touching screen edges on mobile */
+}
+
+/* Main Container */
+main {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  padding: 30px 40px;
+  border-radius: 25px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  width: 100%;
+  max-width: 400px;
+}
+
+/* Title */
+h1 {
+  font-size: clamp(1.8rem, 6vw, 2.5rem); /* Responsive Font Size */
+  color: #ffffff;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+  background: linear-gradient(135deg, #c387ff, #899ced);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+}
+
+/* Turn Indicator */
+.turn-indicator {
+  margin-bottom: 20px;
+  font-size: 1.1rem;
+  color: #e0e0e0;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.1);
+  display: inline-block;
+  padding: 8px 20px;
+  border-radius: 30px;
+}
+
+/* Game Board Container */
+.container {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+/* Game Grid - Fully Responsive */
+.game {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* Equal width columns */
+  gap: 10px;
+  width: 100%;
+}
+
+/* Boxes - Aspect Ratio makes them perfect squares on any device */
+.box {
+  aspect-ratio: 1 / 1;
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  border-radius: 15px;
+  font-size: clamp(1.5rem, 8vw, 2.5rem); /* Font scales with screen size */
+  font-weight: 600;
+  color: #764ba2;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.box:hover:not(:disabled) {
+  transform: scale(1.05);
+  background: #f1eaff;
+}
+
+.box:active {
+  transform: scale(0.95);
+}
+
+.box:disabled {
+  cursor: not-allowed;
+}
+
+/* Winning Box Highlight */
+.box.win {
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  color: #fff;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* Buttons */
+#reset-btn, #New-btn {
+  margin-top: 25px;
+  padding: 12px 30px;
+  font-size: 1rem;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  box-shadow: 0 10px 25px rgba(255, 118, 140, 0.4);
+  transition: all 0.3s ease;
+}
+
+#reset-btn:hover, #New-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(255, 118, 140, 0.5);
+}
+
+/* Footer Credit */
+.footer {
+  margin-top: 30px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15); /* Subtle line separator */
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.footer span a {
+  font-weight: 600;
+  color: #317df8e4; /* Highlighting your name with the theme color */
+  letter-spacing: 0.5px;
+  text-decoration: none;
+}
+
+.footer span a:hover{
+  text-decoration: underline;
+}
+
+/* Winner Message */
+.msg-container {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 25px;
+  z-index: 10;
+  padding: 20px;
+}
+
+#msg {
+  font-size: clamp(1.8rem, 6vw, 3rem);
+  color: #fff;
+  font-weight: 700;
+  text-shadow: 0 5px 15px rgba(255, 118, 140, 0.6);
+  text-align: center;
+}
+
+/* Hide Class */
+.hide {
+  display: none;
+}
+
+/* Responsive for very small devices (like iPhone 5) */
+@media (max-width: 360px) {
+  main {
+    padding: 20px;
+  }
+}
